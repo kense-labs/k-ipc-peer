@@ -10,5 +10,8 @@ fn main() {
     let dc = ipc_peer::peer_id(false, 501, 1234, 501, 20);
     assert(!dc.ok && dc.rc == 1);
     assert(ipc_peer::peer_diagnostic(dc.rc) == "peer disconnected");
+    assert(ipc_peer::peer_diagnostic(99) == "invalid peer credential fields");
+    let e2 = ipc_peer::peer_id(true, -1, 1234, 501, 20);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
