@@ -1,6 +1,6 @@
 # k-ipc-peer
 
-K1106 · 对端身份查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1106 · 对端身份查询 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 对端进程身份查询模型（SO_PEERCRED），校验本地连接激活状态并返回 PID/UID/GID 与同用户判定。
 
@@ -11,7 +11,7 @@ K1106 · 对端身份查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ipc_peer;`：
 
 ```sh
-k add kense-labs/k-ipc-peer --version "^0.1.0"
+k add kense-labs/k-ipc-peer --version "^0.1.1"
 k lock
 k audit
 ```
