@@ -1,0 +1,8 @@
+{
+  "scope": "对端进程身份查询模型（SO_PEERCRED），校验本地连接激活状态并返回 PID/UID/GID 与同用户判定。",
+  "domain": "连接状态、PID/UID 合法性与同用户比对共 36 组对端凭据校验。",
+  "mutant": [
+    "    let same_user = peer_uid == local_uid;",
+    "    let same_user = true;"
+  ]
+}
