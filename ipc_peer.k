@@ -1,7 +1,7 @@
 namespace ipc_peer;
 
 import std;
-import .internal.core;
+import .internal.ipc_peer_core;
 
 struct PeerCred {
     ok:        bool = false,
@@ -22,7 +22,7 @@ fn peer_id(connected: bool, local_uid: i64, peer_pid: i64, peer_uid: i64, peer_g
     if !connected {
         return PeerCred { ok: false, rc: 1, .. };
     }
-    if !core::cred_valid(peer_pid, peer_uid, peer_gid) || local_uid < 0 {
+    if !ipc_peer_core::cred_valid(peer_pid, peer_uid, peer_gid) || local_uid < 0 {
         return PeerCred { ok: false, rc: 2, .. };
     }
     let same_user = peer_uid == local_uid;

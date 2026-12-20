@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_peer_core;
 
 import std;
 
