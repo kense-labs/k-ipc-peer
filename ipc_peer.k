@@ -12,13 +12,13 @@ struct PeerCred {
     same_user: bool = false,
 }
 
-fn peer_diagnostic(rc: i64) -> const u8[:] {
+inline fn peer_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "peer disconnected"; }
     return "invalid peer credential fields";
 }
 
-fn peer_id(connected: bool, local_uid: i64, peer_pid: i64, peer_uid: i64, peer_gid: i64) -> PeerCred {
+inline fn peer_id(connected: bool, local_uid: i64, peer_pid: i64, peer_uid: i64, peer_gid: i64) -> PeerCred {
     if !connected {
         return PeerCred { ok: false, rc: 1, .. };
     }
